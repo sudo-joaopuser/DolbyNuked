@@ -54,24 +54,27 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     DolbyFrameworksResCommon
 
-# Spatial Audio
+# Dolby Spatial Audio
 PRODUCT_COPY_FILES += \
     $(DOLBY_PATH)/configs/android.hardware.sensor.dynamic.head_tracker.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.sensor.dynamic.head_tracker.xml \
 
-# Spatial Audio: optimize spatializer effect
+# Dolby Spatial Audio: optimize spatializer effect
 PRODUCT_PROPERTY_OVERRIDES += \
        audio.spatializer.effect.util_clamp_min=300
 
-# Spatial Audio: declare use of spatial audio
+# Dolby Spatial Audio: declare use of spatial audio
 PRODUCT_PROPERTY_OVERRIDES += \
        ro.audio.spatializer_enabled=true \
        ro.audio.headtracking_enabled=true \
        ro.audio.spatializer_transaural_enabled_default=false \
        persist.vendor.audio.spatializer.speaker_enabled=true \
 
-# Spatial Audio Proprietary blobs
+# Dolby Spatial Audio Proprietary blobs
 PRODUCT_PACKAGES += \
-    libspatialaudio
+    liboem_specific \
+    libspatializerparamstorage \
+    libswspatializer \
+    libswspatializer_ext
 
 # Media (C2)
 PRODUCT_PACKAGES += \
@@ -90,10 +93,16 @@ PRODUCT_VENDOR_PROPERTIES += \
     vendor.qc2audio.per_frame.flac.dec.enabled=true
 
 # Dolby Props
+PRODUCT_SYSTEM_PROPERTIES += \
+    audio.offload.disable=true \
+    audio.offload.video=false
+
 PRODUCT_VENDOR_PROPERTIES += \
     ro.vendor.dolby.dax.version=DAX3_3.7.0.8_r1 \
     vendor.audio.dolby.ds2.hardbypass=false \
-    vendor.audio.dolby.ds2.enabled=false
+    vendor.audio.dolby.ds2.enabled=false \
+    vendor.audio.offload.track.enable=false \
+    vendor.audio.offload.gapless.enabled=false
 
 # Remove Packages for Dolby Support
 PRODUCT_PACKAGES += \
@@ -103,33 +112,46 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     DSPVolumeSynchronizer
 
-# LunarisDolby
+# XiaomiDolby
 PRODUCT_PACKAGES += \
     XiaomiDolby
 
 # Dolby Proprietary blobs
 PRODUCT_COPY_FILES += \
-    $(DOLBY_PATH)/proprietary/vendor/etc/init/vendor.dolby.hardware.dms@2.0-service.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/vendor.dolby.hardware.dms@2.0-service.rc \
-
-# Codec2 (Dolby)
-PRODUCT_COPY_FILES += \
-    $(DOLBY_PATH)/proprietary/vendor/etc/init/vendor.dolby.media.c2@1.0-service.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/vendor.dolby.media.c2@1.0-service.rc \
+    $(DOLBY_PATH)/proprietary/vendor/etc/init/vendor.dolby.hardware.dms@2.0-service.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/vendor.dolby.hardware.dms@2.0-service.rc
 
 PRODUCT_PACKAGES += \
     libdapparamstorage \
-    libdlbpreg \
-    vendor.dolby.hardware.dms@2.0 \
     libdlbdsservice \
-    liboem_specific \
+    libdlbpreg \
     vendor.dolby.hardware.dms@2.0-impl \
-    vendor.dolby.hardware.dms@2.0-service \
+    vendor.dolby.hardware.dms@2.0 \
+    vendor.dolby.hardware.dms@2.0-service
+
+# Codec2 (Dolby)
+PRODUCT_COPY_FILES += \
+    $(DOLBY_PATH)/proprietary/vendor/etc/init/vendor.dolby.media.c2@1.0-service.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/vendor.dolby.media.c2@1.0-service.rc
+
+PRODUCT_PACKAGES += \
     libcodec2_soft_ac4dec \
     libcodec2_soft_ddpdec \
-    libcodec2_soft_dolby \
     libcodec2_store_dolby \
     libdeccfg \
-    vendor.dolby.media.c2@1.0-service \
+    vendor.dolby.media.c2@1.0-service
+
+# Dolby & Xiaomi SoundFX Blobs
+PRODUCT_PACKAGES += \
     libdlbvol \
-    libswdap \
+    libhwdap \
+    libmisoundfx \
     libswgamedap \
     libswvqe \
+    libshoebox
+
+# Xiaomi Sound (MiSound) Props
+PRODUCT_VENDOR_PROPERTIES += \
+    ro.vendor.audio.sfx.speaker=true \
+    ro.vendor.audio.sfx.spk.movie=true \
+    persist.vendor.audio.misound.disable=true \
+    persist.vendor.audio.sfx.hd.music.state=1
+
